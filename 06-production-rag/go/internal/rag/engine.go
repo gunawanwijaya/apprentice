@@ -23,7 +23,7 @@ import (
 
 var (
 	reNonAlnum = regexp.MustCompile(`[^a-z0-9\-_/\s]+`)
-	reCitation = regexp.MustCompile(`\[(POL-[A-Z0-9]+-\d+#\d+)\]`)
+	reCitation = regexp.MustCompile(`\[([A-Z0-9]+(?:-[A-Z0-9]+)+#\d+)\]`)
 	stopWords  = map[string]struct{}{
 		"a": {}, "an": {}, "the": {}, "is": {}, "are": {}, "was": {}, "were": {},
 		"to": {}, "of": {}, "in": {}, "on": {}, "for": {}, "and": {}, "or": {},
@@ -61,6 +61,19 @@ type Contract struct {
 		AbstainOnLowScore   bool `json:"abstain_on_low_score"`
 		EnforceTenantFilter bool `json:"enforce_tenant_filter"`
 	} `json:"grounding"`
+	GraphRAG struct {
+		Enabled    bool    `json:"enabled"`
+		MaxHops    int     `json:"max_hops"`
+		GraphTopK  int     `json:"graph_top_k"`
+		EdgeWeight float64 `json:"edge_weight"`
+	} `json:"graphrag"`
+	Governance struct {
+		EnforceZoneAndTrust     bool     `json:"enforce_zone_and_trust"`
+		AllowedZones            []string `json:"allowed_zones"`
+		ExcludeDeprecated       bool     `json:"exclude_deprecated"`
+		EnforceTemporalValidity bool     `json:"enforce_temporal_validity"`
+		ShadowDriftTopK         int      `json:"shadow_drift_top_k"`
+	} `json:"governance"`
 }
 
 type Chunk struct {
@@ -71,6 +84,7 @@ type Chunk struct {
 	Header      string `json:"header"`
 	Content     string `json:"content"`
 	IndexedText string `json:"indexed_text"`
+	GovernanceMeta
 }
 
 type ScoredChunk struct {
@@ -336,6 +350,10 @@ func (e *Engine) searchVector(ctx context.Context, query, tenantID string, topK 
 		span.End()
 	}()
 
+	if strings.TrimSpace(query) == "" {
+		return nil
+	}
+
 	e.mu.RLock()
 	defer e.mu.RUnlock()
 
@@ -350,7 +368,9 @@ func (e *Engine) searchVector(ctx context.Context, query, tenantID string, topK 
 		for j := range qVec {
 			dot += dv[j] * qVec[j]
 		}
-		scored = append(scored, hit{id: doc.ChunkID, score: dot})
+		if dot > 0 {
+			scored = append(scored, hit{id: doc.ChunkID, score: dot})
+		}
 	}
 	return sortHits(scored, topK)
 }
@@ -367,6 +387,10 @@ func (e *Engine) Retrieve(ctx context.Context, query, tenantID string) ([]Scored
 
 	if e.Contract.Grounding.EnforceTenantFilter && strings.TrimSpace(tenantID) == "" {
 		return nil, fmt.Errorf("tenant_id is required")
+	}
+	if strings.TrimSpace(query) == "" {
+		span.SetAttributes(attribute.Int("rag.hits", 0))
+		return nil, nil
 	}
 
 	var bm25Hits, vecHits []hit

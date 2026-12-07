@@ -9,6 +9,16 @@ import kagglehub
 import numpy as np
 import pandas as pd
 
+from governance import (
+    GovernancePolicy,
+    build_ontology_graph,
+    compute_shadow_drift,
+    enrich_corpus_with_governance,
+    expand_and_fuse_graphrag,
+    filter_governed_docs,
+    write_jsonl,
+)
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 CONTRACT_PATH = ROOT_DIR / "feature_contract.json"
 ARTIFACTS_DIR = ROOT_DIR / "artifacts"
@@ -249,12 +259,70 @@ def main():
     print("Loading Kaggle dataset: bitext/bitext-gen-ai-chatbot-customer-support-dataset ...")
     df = load_bitext_dataframe()
     corpus, eval_queries = build_policy_corpus_and_queries(df)
-    tenants = sorted({c["tenant_id"] for c in corpus})
-    print(f"Built {len(corpus)} canonical policy chunks across {len(tenants)} tenants ({len(eval_queries)} eval queries)")
+
+    # --- Inside main(), right after `corpus, eval_queries = build_policy_corpus_and_queries(df)` ---
+    gov_policy = GovernancePolicy.from_contract(contract)
+    governed_corpus, filter_stats = filter_governed_docs(
+        enrich_corpus_with_governance(corpus, "bitext/bitext-gen-ai-chatbot-customer-support-dataset"),
+        gov_policy,
+    )
+    graph_edges, adj = build_ontology_graph(governed_corpus)
+    write_jsonl(ARTIFACTS_DIR / "graph_edges.jsonl", graph_edges)
 
     bm25 = BM25Index(corpus, k1=ret["bm25_k1"], b=ret["bm25_b"])
     vec = VectorIndex(corpus, dim=ret["embed_dim"])
     benchmark_summary = evaluate(bm25, vec, eval_queries, rrf_k=ret["rrf_k"], top_k=ret["rerank_top_k"])
+
+    graph_cfg = contract.get("graphrag", {})
+    baseline_top5: list[list[str]] = []
+    graph_top5: list[list[str]] = []
+    g_stats = {"hits": 0, "rr_sum": 0.0, "n": 0, "exact_hits": 0, "exact_n": 0, "para_hits": 0, "para_n": 0}
+
+    for q in eval_queries:
+        b_hits = bm25.search(q["query"], q["tenant_id"], top_k=ret["bm25_top_k"])
+        v_hits = vec.search(q["query"], q["tenant_id"], top_k=ret["vector_top_k"])
+        h_hits = fuse_rrf(b_hits, v_hits, k=ret["rrf_k"])
+        b_ids = [cid for cid, _ in h_hits[: ret["rerank_top_k"]]]
+        baseline_top5.append(b_ids)
+
+        g_hits = expand_and_fuse_graphrag(
+            h_hits,
+            adj=adj,
+            max_hops=int(graph_cfg.get("max_hops", 2)),
+            graph_top_k=int(graph_cfg.get("graph_top_k", 10)),
+            edge_weight=float(graph_cfg.get("edge_weight", 0.35)),
+        )
+        c_ids = [cid for cid, _ in g_hits[: ret["rerank_top_k"]]]
+        graph_top5.append(c_ids)
+
+        g_stats["n"] += 1
+        if q["query_type"] == "exact_code":
+            g_stats["exact_n"] += 1
+        else:
+            g_stats["para_n"] += 1
+        target = q["expected_chunk_id"]
+        if target in c_ids:
+            rank = c_ids.index(target) + 1
+            g_stats["hits"] += 1
+            g_stats["rr_sum"] += 1.0 / rank
+            if q["query_type"] == "exact_code":
+                g_stats["exact_hits"] += 1
+            else:
+                g_stats["para_hits"] += 1
+
+    benchmark_summary.append({
+        "strategy": "hybrid_graphrag",
+        "recall_at_5": round(g_stats["hits"] / max(1, g_stats["n"]), 4),
+        "mrr_at_5": round(g_stats["rr_sum"] / max(1, g_stats["n"]), 4),
+        "exact_code_recall_at_5": round(g_stats["exact_hits"] / max(1, g_stats["exact_n"]), 4),
+        "paraphrase_recall_at_5": round(g_stats["para_hits"] / max(1, g_stats["para_n"]), 4),
+        "queries_evaluated": g_stats["n"],
+        "shadow_drift": compute_shadow_drift(baseline_top5, graph_top5, top_k=gov_policy.shadow_drift_top_k),
+        "governance_excluded": filter_stats,
+    })
+
+    tenants = sorted({c["tenant_id"] for c in corpus})
+    print(f"Built {len(corpus)} canonical policy chunks across {len(tenants)} tenants ({len(eval_queries)} eval queries)")
 
     print(f"\nProduction RAG Retrieval Audit | Schema: {contract['schema_version']} (hash={schema_hash})\n")
     for row in benchmark_summary:

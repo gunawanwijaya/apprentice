@@ -2,18 +2,28 @@
 package contract
 
 const (
-	SchemaVersion       = "v1.0.0"
-	SchemaHash          = "dd207803af0b"
-	EmbedDim            = 256
-	RRFK                = 60
-	BM25TopK            = 20
-	VectorTopK          = 20
-	RerankTopK          = 5
-	FinalContextChunks  = 3
-	MinRelevanceScore   = 0.012
-	BM25K1              = 1.5
-	BM25B               = 0.75
-	RequireCitations    = true
-	AbstainOnLowScore   = true
-	EnforceTenantFilter = true
+	SchemaVersion           = "v1.0.0"
+	SchemaHash              = "ac4f68194a7d"
+	EmbedDim                = 256
+	RRFK                    = 60
+	BM25TopK                = 20
+	VectorTopK              = 20
+	RerankTopK              = 5
+	FinalContextChunks      = 3
+	MinRelevanceScore       = 0.012
+	BM25K1                  = 1.5
+	BM25B                   = 0.75
+	RequireCitations        = true
+	AbstainOnLowScore       = true
+	EnforceTenantFilter     = true
+	GraphRAGEnabled         = true
+	GraphRAGMaxHops         = 2
+	GraphRAGTopK            = 10
+	GraphRAGEdgeWeight      = 0.35
+	EnforceZoneAndTrust     = true
+	ExcludeDeprecated       = true
+	EnforceTemporalValidity = true
+	ShadowDriftTopK         = 5
 )
+
+var AllowedZones = []string{"curated", "semantic"}

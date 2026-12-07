@@ -1,9 +1,10 @@
 {
   "uid": "apprentice-06-rag",
-  "title": "06 \u2014 Production RAG: Live Hybrid Retrieval & Grounding",
+  "title": "06 \u2014 Production RAG: Hybrid, GraphRAG & Governance",
   "tags": [
     "apprentice-module",
     "rag",
+    "graphrag",
     "otel"
   ],
   "timezone": "browser",
@@ -43,7 +44,7 @@
     },
     {
       "type": "stat",
-      "title": "Total Queries (Window)",
+      "title": "Total Queries",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -56,9 +57,8 @@
       },
       "targets": [
         {
-          "expr": "sum(increase(rag_queries_total[$__range]))",
-          "legendFormat": "queries",
-          "exemplar": true
+          "expr": "sum(last_over_time(rag_queries_total[$__range])) or vector(0)",
+          "legendFormat": "queries"
         }
       ],
       "fieldConfig": {
@@ -82,9 +82,8 @@
       },
       "targets": [
         {
-          "expr": "100 * (sum(increase(rag_queries_total{abstained=\"true\"}[$__range])) or vector(0)) / clamp_min(sum(increase(rag_queries_total[$__range])), 1)",
-          "legendFormat": "abstained %",
-          "exemplar": true
+          "expr": "100 * (sum(last_over_time(rag_queries_total{abstained=\"true\"}[$__range])) or vector(0)) / clamp_min(sum(last_over_time(rag_queries_total[$__range])) or vector(0), 1)",
+          "legendFormat": "abstained %"
         }
       ],
       "fieldConfig": {
@@ -109,9 +108,8 @@
       },
       "targets": [
         {
-          "expr": "100 * (sum(increase(rag_queries_total{abstained=\"false\",citation_verified=\"true\"}[$__range])) or vector(0)) / clamp_min(sum(increase(rag_queries_total{abstained=\"false\"}[$__range])), 1)",
-          "legendFormat": "verified %",
-          "exemplar": true
+          "expr": "100 * (sum(last_over_time(rag_queries_total{abstained=\"false\",citation_verified=\"true\"}[$__range])) or vector(0)) / clamp_min(sum(last_over_time(rag_queries_total{abstained=\"false\"}[$__range])) or vector(0), 1)",
+          "legendFormat": "verified %"
         }
       ],
       "fieldConfig": {
@@ -153,9 +151,8 @@
       },
       "targets": [
         {
-          "expr": "sum(increase(rag_ingests_total[$__range])) or vector(0)",
-          "legendFormat": "ingests",
-          "exemplar": true
+          "expr": "sum(last_over_time(rag_ingests_total[$__range])) or vector(0)",
+          "legendFormat": "ingests"
         }
       ],
       "fieldConfig": {
@@ -193,9 +190,8 @@
       },
       "targets": [
         {
-          "expr": "sum by (tenant_id) (increase(rag_queries_total[$__range]))",
+          "expr": "sort_desc(sum by (tenant_id) (last_over_time(rag_queries_total[$__range])))",
           "legendFormat": "{{tenant_id}}",
-          "exemplar": true,
           "instant": true
         }
       ],
@@ -207,7 +203,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Top-1 Hybrid RRF Score Quantiles vs. Min Relevance Threshold (0.012)",
+      "title": "Top-1 Retrieval Score Quantiles vs. Min Relevance Threshold (0.012)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -221,36 +217,38 @@
       "targets": [
         {
           "expr": "histogram_quantile(0.90, sum by (le) (rate(rag_top_rrf_score_bucket[2m])))",
-          "legendFormat": "p90 RRF score",
+          "legendFormat": "p90 score",
           "exemplar": true
         },
         {
           "expr": "histogram_quantile(0.50, sum by (le) (rate(rag_top_rrf_score_bucket[2m])))",
-          "legendFormat": "p50 RRF score",
+          "legendFormat": "p50 score",
           "exemplar": true
         },
         {
           "expr": "histogram_quantile(0.10, sum by (le) (rate(rag_top_rrf_score_bucket[2m])))",
-          "legendFormat": "p10 RRF score",
+          "legendFormat": "p10 score",
           "exemplar": true
         },
         {
           "expr": "vector(0.012)",
-          "legendFormat": "min_relevance_score (0.012)",
-          "exemplar": true
+          "legendFormat": "min_relevance_score (0.012)"
         }
       ],
       "fieldConfig": {
         "defaults": {
           "decimals": 4,
           "min": 0,
-          "max": 0.036
+          "max": 0.05,
+          "custom": {
+            "spanNulls": true
+          }
         }
       }
     },
     {
       "type": "heatmap",
-      "title": "Live Top-1 RRF Score Histogram Heatmap (vs. rag_rrf_score_distribution.png)",
+      "title": "Live Top-1 Score Histogram Heatmap (vs. rag_rrf_score_distribution.png)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -266,10 +264,9 @@
       },
       "targets": [
         {
-          "expr": "sum by (le) (increase(rag_top_rrf_score_bucket[1m]))",
+          "expr": "sum by (le) (increase(rag_top_rrf_score_bucket[2m]))",
           "format": "heatmap",
-          "legendFormat": "{{le}}",
-          "exemplar": true
+          "legendFormat": "{{le}}"
         }
       ]
     },
@@ -285,7 +282,7 @@
     },
     {
       "type": "timeseries",
-      "title": "Stage p95 Latency: BM25 vs. Vector vs. RRF Retrieve (ms)",
+      "title": "Stage p95 & p50 Latency: BM25, Vector, RRF & Graph (ms)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -298,12 +295,12 @@
       },
       "targets": [
         {
-          "expr": "histogram_quantile(0.95, sum by (le, stage) (rate(rag_stage_duration_seconds_bucket[1m]))) * 1000",
+          "expr": "histogram_quantile(0.95, sum by (le, stage) (rate(rag_stage_duration_seconds_bucket[2m]))) * 1000",
           "legendFormat": "{{stage}} p95",
           "exemplar": true
         },
         {
-          "expr": "histogram_quantile(0.50, sum by (le, stage) (rate(rag_stage_duration_seconds_bucket[1m]))) * 1000",
+          "expr": "histogram_quantile(0.50, sum by (le, stage) (rate(rag_stage_duration_seconds_bucket[2m]))) * 1000",
           "legendFormat": "{{stage}} p50",
           "exemplar": true
         }
@@ -311,7 +308,10 @@
       "fieldConfig": {
         "defaults": {
           "unit": "ms",
-          "decimals": 3
+          "decimals": 3,
+          "custom": {
+            "spanNulls": true
+          }
         }
       }
     },
@@ -330,8 +330,127 @@
       },
       "targets": [
         {
-          "expr": "{service_name=\"06-production-rag\"}",
+          "expr": "{service_name=\"06-production-rag\"}"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "title": "4. GraphRAG, Governance Admission & Shadow Drift",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 30
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Governance Excluded Records",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 7,
+        "x": 0,
+        "y": 31
+      },
+      "options": {
+        "textMode": "value_and_name",
+        "graphMode": "none"
+      },
+      "targets": [
+        {
+          "expr": "sum by (reason) (last_over_time(rag_governance_excluded_total[$__range]))",
+          "legendFormat": "{{reason}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Shadow Top-1 Rank Shift Rate (%)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 5,
+        "x": 7,
+        "y": 31
+      },
+      "targets": [
+        {
+          "expr": "100 * (sum(last_over_time(rag_shadow_top1_shifted_total{shifted=\"true\"}[$__range])) or vector(0)) / clamp_min(sum(last_over_time(rag_shadow_top1_shifted_total[$__range])) or vector(0), 1)",
+          "legendFormat": "top-1 shifted %"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Live Shadow Top-5 Jaccard Overlap (Governed GraphRAG vs. Unfiltered RRF)",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 31
+      },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.50, sum by (le, mode) (rate(rag_shadow_jaccard_bucket[2m])))",
+          "legendFormat": "{{mode}} p50 overlap",
           "exemplar": true
+        },
+        {
+          "expr": "histogram_quantile(0.10, sum by (le, mode) (rate(rag_shadow_jaccard_bucket[2m])))",
+          "legendFormat": "{{mode}} p10 overlap",
+          "exemplar": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 3,
+          "min": 0,
+          "max": 1,
+          "custom": {
+            "spanNulls": true
+          }
+        }
+      }
+    },
+    {
+      "type": "logs",
+      "title": "Governance, Graph & Shadow-Drift Audit Stream (Loki -> Tempo)",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 37
+      },
+      "targets": [
+        {
+          "expr": "{service_name=\"06-production-rag\"} |= \"audit\""
         }
       ]
     }

@@ -37,7 +37,7 @@ A hands-on monorepo of **7 production AI/ML systems** plus a **shared observabil
 | **`03-transformer-onnx`** | Quantized Transformer Serving | 5-model text benchmark (`bert-tiny`), `FP32` vs. dynamic `INT8` ONNX | Pure-Go WordPiece tokenizer + quantized ONNX encoder | `:8083` | [README](03-transformer-onnx/README.md) |
 | **`04-multimodal-ai`** | Vision + Audio Multimodal | eKYC & unboxing CNNs + Audio VAD ONNX export | `ffmpeg` demux, zero-OpenCV PNG/WAV DSP & `errgroup` ONNX fusion | `:8084` | [README](04-multimodal-ai/README.md) |
 | **`05-llm-gateway`** | LLM Routing, Cache & FinOps | Multi-provider cost/latency simulation & cache economics | Pure-Go SSE proxy, entity-safe cache, 429 failover & budget ledger | `:8085` | [README](05-llm-gateway/README.md) |
-| **`06-production-rag`** | Multi-Tenant Hybrid RAG | Kaggle Bitext BM25 vs. Vector vs. RRF (`k=60`) audit | `errgroup` Hybrid RRF, abstention floor, citation check, `pgvector` + RustFS | `:8086` | [README](06-production-rag/README.md) |
+| **`06-production-rag`** | Hybrid, Ontology GraphRAG & Data-Lake Governance | Multi-source Kaggle RRF vs. GraphRAG (`+0.25` MRR@5) & lifecycle shadow-drift audit | `errgroup` RRF + bounded GraphRAG, zone/trust/temporal & 409 gates, live shadow drift, `pgvector` + RustFS | `:8086` | [README](06-production-rag/README.md) |
 | **`07-agents-mcp-evals`** | Bounded Agents, MCP & Evals | Guardrail ablation (60 runs) & CoT Binary Judge calibration ($\kappa=0.92$) | Streamable HTTP JSON-RPC MCP server, bounded ReAct loop & HITL cap | `:8087` | [README](07-agents-mcp-evals/README.md) |
 | **`infra/`** | Storage & LGTM Observability | 8 provisioned Grafana dashboards (`00` Home + `01`–`07`) & `replay.py` | Shared `infra/telemetry` SDK, `pgvector:pg19` (`:5432`), RustFS (`:9000`), LGTM (`:3000`) | `:3000` | [README](infra/README.md) |
 
@@ -54,7 +54,7 @@ Solve high-volume deterministic and narrow tasks on sub-5ms CPU tiers before esc
 | **Nuanced Intent / Negation** | Autoregressive Decoder LLM | **`03`** `INT8` Encoder ONNX | `2 – 15 ms` | `~$1.50 / 1M reqs` |
 | **KYC / Claim Video & Audio** | Raw 30 FPS video straight to VLM | **`04`** 1 FPS Dedup + CNN/VAD Gate | `3 – 45 ms` ONNX | `-60% to -85%` VLM spend |
 | **LLM Extraction & Chat** | Uncached prose calls from app pods | **`05`** Entity-Safe Cache + Compact JSON | `0.4 ms` hit / `~730 ms` miss | `-65% to -95%` token spend |
-| **Multi-Tenant Policy Q&A** | Fine-tuning weights on changing SOPs | **`06`** BM25 + `pgvector` RRF + Abstain | `<1 ms` retrieve | `$0` LLM spend on abstains |
+| **Governed Multi-Hop Policy Q&A** | Fine-tuning weights on changing SOPs / flat unvalidated chunks | **`06`** Governed RRF + Bounded GraphRAG + Abstain | `<1 ms` retrieve | `$0` LLM spend on abstains & blocked drafts |
 | **Multi-System Dispute Triage** | Unbounded agent over 50 REST APIs | **`07`** Curated MCP + `max_steps=4` + HITL | `1.5 – 5 s` | Reserved for complex tier |
 
 ---

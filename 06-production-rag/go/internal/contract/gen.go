@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"go/format"
 	"os"
+	"strings"
 )
 
 type contractSpec struct {
@@ -30,6 +31,27 @@ type contractSpec struct {
 		AbstainOnLowScore   bool `json:"abstain_on_low_score"`
 		EnforceTenantFilter bool `json:"enforce_tenant_filter"`
 	} `json:"grounding"`
+	GraphRAG struct {
+		Enabled    bool    `json:"enabled"`
+		MaxHops    int     `json:"max_hops"`
+		GraphTopK  int     `json:"graph_top_k"`
+		EdgeWeight float64 `json:"edge_weight"`
+	} `json:"graphrag"`
+	Governance struct {
+		EnforceZoneAndTrust     bool     `json:"enforce_zone_and_trust"`
+		AllowedZones            []string `json:"allowed_zones"`
+		ExcludeDeprecated       bool     `json:"exclude_deprecated"`
+		EnforceTemporalValidity bool     `json:"enforce_temporal_validity"`
+		ShadowDriftTopK         int      `json:"shadow_drift_top_k"`
+	} `json:"governance"`
+}
+
+func formatStringSlice(items []string) string {
+	quoted := make([]string, len(items))
+	for i, s := range items {
+		quoted[i] = fmt.Sprintf("%q", s)
+	}
+	return "{" + strings.Join(quoted, ", ") + "}"
 }
 
 func main() {
@@ -58,21 +80,31 @@ func main() {
 	fmt.Fprintln(&buf, "package contract")
 	fmt.Fprintln(&buf)
 	fmt.Fprintln(&buf, "const (")
-	fmt.Fprintf(&buf, "\tSchemaVersion       = %q\n", c.SchemaVersion)
-	fmt.Fprintf(&buf, "\tSchemaHash          = %q\n", hash)
-	fmt.Fprintf(&buf, "\tEmbedDim            = %d\n", c.Retrieval.EmbedDim)
-	fmt.Fprintf(&buf, "\tRRFK                = %d\n", c.Retrieval.RRFK)
-	fmt.Fprintf(&buf, "\tBM25TopK            = %d\n", c.Retrieval.BM25TopK)
-	fmt.Fprintf(&buf, "\tVectorTopK          = %d\n", c.Retrieval.VectorTopK)
-	fmt.Fprintf(&buf, "\tRerankTopK          = %d\n", c.Retrieval.RerankTopK)
-	fmt.Fprintf(&buf, "\tFinalContextChunks  = %d\n", c.Retrieval.FinalContextChunks)
-	fmt.Fprintf(&buf, "\tMinRelevanceScore   = %v\n", c.Retrieval.MinRelevanceScore)
-	fmt.Fprintf(&buf, "\tBM25K1              = %v\n", c.Retrieval.BM25K1)
-	fmt.Fprintf(&buf, "\tBM25B               = %v\n", c.Retrieval.BM25B)
-	fmt.Fprintf(&buf, "\tRequireCitations    = %t\n", c.Grounding.RequireCitations)
-	fmt.Fprintf(&buf, "\tAbstainOnLowScore   = %t\n", c.Grounding.AbstainOnLowScore)
-	fmt.Fprintf(&buf, "\tEnforceTenantFilter = %t\n", c.Grounding.EnforceTenantFilter)
+	fmt.Fprintf(&buf, "\tSchemaVersion           = %q\n", c.SchemaVersion)
+	fmt.Fprintf(&buf, "\tSchemaHash              = %q\n", hash)
+	fmt.Fprintf(&buf, "\tEmbedDim                = %d\n", c.Retrieval.EmbedDim)
+	fmt.Fprintf(&buf, "\tRRFK                    = %d\n", c.Retrieval.RRFK)
+	fmt.Fprintf(&buf, "\tBM25TopK                = %d\n", c.Retrieval.BM25TopK)
+	fmt.Fprintf(&buf, "\tVectorTopK              = %d\n", c.Retrieval.VectorTopK)
+	fmt.Fprintf(&buf, "\tRerankTopK              = %d\n", c.Retrieval.RerankTopK)
+	fmt.Fprintf(&buf, "\tFinalContextChunks      = %d\n", c.Retrieval.FinalContextChunks)
+	fmt.Fprintf(&buf, "\tMinRelevanceScore       = %v\n", c.Retrieval.MinRelevanceScore)
+	fmt.Fprintf(&buf, "\tBM25K1                  = %v\n", c.Retrieval.BM25K1)
+	fmt.Fprintf(&buf, "\tBM25B                   = %v\n", c.Retrieval.BM25B)
+	fmt.Fprintf(&buf, "\tRequireCitations        = %t\n", c.Grounding.RequireCitations)
+	fmt.Fprintf(&buf, "\tAbstainOnLowScore       = %t\n", c.Grounding.AbstainOnLowScore)
+	fmt.Fprintf(&buf, "\tEnforceTenantFilter     = %t\n", c.Grounding.EnforceTenantFilter)
+	fmt.Fprintf(&buf, "\tGraphRAGEnabled         = %t\n", c.GraphRAG.Enabled)
+	fmt.Fprintf(&buf, "\tGraphRAGMaxHops         = %d\n", c.GraphRAG.MaxHops)
+	fmt.Fprintf(&buf, "\tGraphRAGTopK            = %d\n", c.GraphRAG.GraphTopK)
+	fmt.Fprintf(&buf, "\tGraphRAGEdgeWeight      = %v\n", c.GraphRAG.EdgeWeight)
+	fmt.Fprintf(&buf, "\tEnforceZoneAndTrust     = %t\n", c.Governance.EnforceZoneAndTrust)
+	fmt.Fprintf(&buf, "\tExcludeDeprecated       = %t\n", c.Governance.ExcludeDeprecated)
+	fmt.Fprintf(&buf, "\tEnforceTemporalValidity = %t\n", c.Governance.EnforceTemporalValidity)
+	fmt.Fprintf(&buf, "\tShadowDriftTopK         = %d\n", c.Governance.ShadowDriftTopK)
 	fmt.Fprintln(&buf, ")")
+	fmt.Fprintln(&buf)
+	fmt.Fprintf(&buf, "var AllowedZones = []string%s\n", formatStringSlice(c.Governance.AllowedZones))
 
 	src, err := format.Source(buf.Bytes())
 	if err != nil {

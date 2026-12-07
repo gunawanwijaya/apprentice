@@ -20,5 +20,18 @@
     "require_citations": true,
     "abstain_on_low_score": true,
     "enforce_tenant_filter": true
+  },
+  "graphrag": {
+    "enabled": true,
+    "max_hops": 2,
+    "graph_top_k": 10,
+    "edge_weight": 0.35
+  },
+  "governance": {
+    "enforce_zone_and_trust": true,
+    "allowed_zones": ["curated", "semantic"],
+    "exclude_deprecated": true,
+    "enforce_temporal_validity": true,
+    "shadow_drift_top_k": 5
   }
 }

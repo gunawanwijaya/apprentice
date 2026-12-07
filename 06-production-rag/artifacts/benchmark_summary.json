@@ -22,5 +22,19 @@
     "exact_code_recall_at_5": 1.0,
     "paraphrase_recall_at_5": 0.9907,
     "queries_evaluated": 135
+  },
+  {
+    "strategy": "hybrid_graphrag",
+    "recall_at_5": 0.9926,
+    "mrr_at_5": 0.8419,
+    "exact_code_recall_at_5": 1.0,
+    "paraphrase_recall_at_5": 0.9907,
+    "queries_evaluated": 135,
+    "shadow_drift": {
+      "top_5_jaccard_overlap": 1.0,
+      "top_5_drift_rate": 0.0,
+      "top_1_unchanged_rate": 1.0
+    },
+    "governance_excluded": {}
   }
 ]

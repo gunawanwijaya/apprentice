@@ -1,0 +1,140 @@
+{"src": "POL-ACCO-01#0", "dst": "concept:account_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-01#0", "dst": "concept:identity_access", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-01#0", "dst": "slot:Account Category", "relation": "REQUIRES_SLOT", "tenant_id": "ACCOUNT", "weight": 0.8}
+{"src": "POL-ACCO-02#0", "dst": "concept:account_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-02#0", "dst": "concept:identity_access", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-02#0", "dst": "slot:Account Type", "relation": "REQUIRES_SLOT", "tenant_id": "ACCOUNT", "weight": 0.8}
+{"src": "POL-ACCO-03#0", "dst": "concept:account_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-03#0", "dst": "concept:identity_access", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-04#0", "dst": "concept:account_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-04#0", "dst": "concept:identity_access", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-05#0", "dst": "concept:account_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-05#0", "dst": "concept:identity_access", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-06#0", "dst": "concept:account_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-06#0", "dst": "concept:identity_access", "relation": "GOVERNS_CONCEPT", "tenant_id": "ACCOUNT", "weight": 1.0}
+{"src": "POL-ACCO-06#0", "dst": "slot:Account Type", "relation": "REQUIRES_SLOT", "tenant_id": "ACCOUNT", "weight": 0.8}
+{"src": "POL-CANC-01#0", "dst": "concept:billing_adjustment", "relation": "GOVERNS_CONCEPT", "tenant_id": "CANCEL", "weight": 1.0}
+{"src": "POL-CANC-01#0", "dst": "concept:contract_termination", "relation": "GOVERNS_CONCEPT", "tenant_id": "CANCEL", "weight": 1.0}
+{"src": "POL-CONT-01#0", "dst": "concept:sla_channels", "relation": "GOVERNS_CONCEPT", "tenant_id": "CONTACT", "weight": 1.0}
+{"src": "POL-CONT-01#0", "dst": "concept:support_routing", "relation": "GOVERNS_CONCEPT", "tenant_id": "CONTACT", "weight": 1.0}
+{"src": "POL-CONT-01#0", "dst": "slot:Customer Support Hours", "relation": "REQUIRES_SLOT", "tenant_id": "CONTACT", "weight": 0.8}
+{"src": "POL-CONT-01#0", "dst": "slot:Customer Support Phone Number", "relation": "REQUIRES_SLOT", "tenant_id": "CONTACT", "weight": 0.8}
+{"src": "POL-CONT-02#0", "dst": "concept:sla_channels", "relation": "GOVERNS_CONCEPT", "tenant_id": "CONTACT", "weight": 1.0}
+{"src": "POL-CONT-02#0", "dst": "concept:support_routing", "relation": "GOVERNS_CONCEPT", "tenant_id": "CONTACT", "weight": 1.0}
+{"src": "POL-DELI-01#0", "dst": "concept:fulfillment_tracking", "relation": "GOVERNS_CONCEPT", "tenant_id": "DELIVERY", "weight": 1.0}
+{"src": "POL-DELI-01#0", "dst": "concept:logistics_routing", "relation": "GOVERNS_CONCEPT", "tenant_id": "DELIVERY", "weight": 1.0}
+{"src": "POL-DELI-02#0", "dst": "concept:fulfillment_tracking", "relation": "GOVERNS_CONCEPT", "tenant_id": "DELIVERY", "weight": 1.0}
+{"src": "POL-DELI-02#0", "dst": "concept:logistics_routing", "relation": "GOVERNS_CONCEPT", "tenant_id": "DELIVERY", "weight": 1.0}
+{"src": "POL-DELI-02#0", "dst": "slot:Order Number", "relation": "REQUIRES_SLOT", "tenant_id": "DELIVERY", "weight": 0.8}
+{"src": "POL-DELI-02#0", "dst": "slot:Tracking Number", "relation": "REQUIRES_SLOT", "tenant_id": "DELIVERY", "weight": 0.8}
+{"src": "POL-FEED-01#0", "dst": "concept:customer_sentiment", "relation": "GOVERNS_CONCEPT", "tenant_id": "FEEDBACK", "weight": 1.0}
+{"src": "POL-FEED-01#0", "dst": "concept:quality_loop", "relation": "GOVERNS_CONCEPT", "tenant_id": "FEEDBACK", "weight": 1.0}
+{"src": "POL-FEED-02#0", "dst": "concept:customer_sentiment", "relation": "GOVERNS_CONCEPT", "tenant_id": "FEEDBACK", "weight": 1.0}
+{"src": "POL-FEED-02#0", "dst": "concept:quality_loop", "relation": "GOVERNS_CONCEPT", "tenant_id": "FEEDBACK", "weight": 1.0}
+{"src": "POL-INVO-01#0", "dst": "concept:billing_ledger", "relation": "GOVERNS_CONCEPT", "tenant_id": "INVOICE", "weight": 1.0}
+{"src": "POL-INVO-01#0", "dst": "concept:document_retrieval", "relation": "GOVERNS_CONCEPT", "tenant_id": "INVOICE", "weight": 1.0}
+{"src": "POL-INVO-01#0", "dst": "slot:Client Last Name", "relation": "REQUIRES_SLOT", "tenant_id": "INVOICE", "weight": 0.8}
+{"src": "POL-INVO-01#0", "dst": "slot:Salutation", "relation": "REQUIRES_SLOT", "tenant_id": "INVOICE", "weight": 0.8}
+{"src": "POL-INVO-02#0", "dst": "concept:billing_ledger", "relation": "GOVERNS_CONCEPT", "tenant_id": "INVOICE", "weight": 1.0}
+{"src": "POL-INVO-02#0", "dst": "concept:document_retrieval", "relation": "GOVERNS_CONCEPT", "tenant_id": "INVOICE", "weight": 1.0}
+{"src": "POL-INVO-02#0", "dst": "slot:Invoice Number", "relation": "REQUIRES_SLOT", "tenant_id": "INVOICE", "weight": 0.8}
+{"src": "POL-ORDE-01#0", "dst": "concept:fulfillment_tracking", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-01#0", "dst": "concept:order_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-01#0", "dst": "slot:Customer Support Hours", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-01#0", "dst": "slot:Customer Support Phone Number", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-01#0", "dst": "slot:Online Company Portal Info", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-01#0", "dst": "slot:Online Order Interaction", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-01#0", "dst": "slot:Order Number", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-01#0", "dst": "slot:Website URL", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-02#0", "dst": "concept:fulfillment_tracking", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-02#0", "dst": "concept:order_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-02#0", "dst": "slot:Order Number", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-03#0", "dst": "concept:fulfillment_tracking", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-03#0", "dst": "concept:order_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-04#0", "dst": "concept:fulfillment_tracking", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-04#0", "dst": "concept:order_lifecycle", "relation": "GOVERNS_CONCEPT", "tenant_id": "ORDER", "weight": 1.0}
+{"src": "POL-ORDE-04#0", "dst": "slot:Order Number", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-ORDE-04#0", "dst": "slot:Order Status", "relation": "REQUIRES_SLOT", "tenant_id": "ORDER", "weight": 0.8}
+{"src": "POL-PAYM-01#0", "dst": "concept:payment_methods", "relation": "GOVERNS_CONCEPT", "tenant_id": "PAYMENT", "weight": 1.0}
+{"src": "POL-PAYM-01#0", "dst": "concept:transaction_health", "relation": "GOVERNS_CONCEPT", "tenant_id": "PAYMENT", "weight": 1.0}
+{"src": "POL-PAYM-01#0", "dst": "slot:Customer Support Phone Number", "relation": "REQUIRES_SLOT", "tenant_id": "PAYMENT", "weight": 0.8}
+{"src": "POL-PAYM-01#0", "dst": "slot:Website URL", "relation": "REQUIRES_SLOT", "tenant_id": "PAYMENT", "weight": 0.8}
+{"src": "POL-PAYM-02#0", "dst": "concept:payment_methods", "relation": "GOVERNS_CONCEPT", "tenant_id": "PAYMENT", "weight": 1.0}
+{"src": "POL-PAYM-02#0", "dst": "concept:transaction_health", "relation": "GOVERNS_CONCEPT", "tenant_id": "PAYMENT", "weight": 1.0}
+{"src": "POL-REFU-01#0", "dst": "concept:billing_adjustment", "relation": "GOVERNS_CONCEPT", "tenant_id": "REFUND", "weight": 1.0}
+{"src": "POL-REFU-01#0", "dst": "concept:dispute_resolution", "relation": "GOVERNS_CONCEPT", "tenant_id": "REFUND", "weight": 1.0}
+{"src": "POL-REFU-02#0", "dst": "concept:billing_adjustment", "relation": "GOVERNS_CONCEPT", "tenant_id": "REFUND", "weight": 1.0}
+{"src": "POL-REFU-02#0", "dst": "concept:dispute_resolution", "relation": "GOVERNS_CONCEPT", "tenant_id": "REFUND", "weight": 1.0}
+{"src": "POL-REFU-03#0", "dst": "concept:billing_adjustment", "relation": "GOVERNS_CONCEPT", "tenant_id": "REFUND", "weight": 1.0}
+{"src": "POL-REFU-03#0", "dst": "concept:dispute_resolution", "relation": "GOVERNS_CONCEPT", "tenant_id": "REFUND", "weight": 1.0}
+{"src": "POL-REFU-03#0", "dst": "slot:Refund Amount", "relation": "REQUIRES_SLOT", "tenant_id": "REFUND", "weight": 0.8}
+{"src": "POL-SHIP-01#0", "dst": "concept:address_management", "relation": "GOVERNS_CONCEPT", "tenant_id": "SHIPPING", "weight": 1.0}
+{"src": "POL-SHIP-01#0", "dst": "concept:logistics_routing", "relation": "GOVERNS_CONCEPT", "tenant_id": "SHIPPING", "weight": 1.0}
+{"src": "POL-SHIP-02#0", "dst": "concept:address_management", "relation": "GOVERNS_CONCEPT", "tenant_id": "SHIPPING", "weight": 1.0}
+{"src": "POL-SHIP-02#0", "dst": "concept:logistics_routing", "relation": "GOVERNS_CONCEPT", "tenant_id": "SHIPPING", "weight": 1.0}
+{"src": "POL-SUBS-01#0", "dst": "concept:contract_termination", "relation": "GOVERNS_CONCEPT", "tenant_id": "SUBSCRIPTION", "weight": 1.0}
+{"src": "POL-SUBS-01#0", "dst": "concept:recurring_billing", "relation": "GOVERNS_CONCEPT", "tenant_id": "SUBSCRIPTION", "weight": 1.0}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-03#0", "dst": "POL-ACCO-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-03#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-03#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-04#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-04#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-05#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-01#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-03#0", "dst": "POL-ACCO-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-03#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-03#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-04#0", "dst": "POL-ACCO-05#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-04#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-ACCO-05#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_CONCEPT", "tenant_id": "ACCOUNT", "weight": 0.65}
+{"src": "POL-CONT-01#0", "dst": "POL-CONT-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "CONTACT", "weight": 0.65}
+{"src": "POL-CONT-01#0", "dst": "POL-CONT-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "CONTACT", "weight": 0.65}
+{"src": "POL-DELI-01#0", "dst": "POL-DELI-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "DELIVERY", "weight": 0.65}
+{"src": "POL-DELI-01#0", "dst": "POL-DELI-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "DELIVERY", "weight": 0.65}
+{"src": "POL-FEED-01#0", "dst": "POL-FEED-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "FEEDBACK", "weight": 0.65}
+{"src": "POL-FEED-01#0", "dst": "POL-FEED-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "FEEDBACK", "weight": 0.65}
+{"src": "POL-INVO-01#0", "dst": "POL-INVO-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "INVOICE", "weight": 0.65}
+{"src": "POL-INVO-01#0", "dst": "POL-INVO-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "INVOICE", "weight": 0.65}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-02#0", "dst": "POL-ORDE-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-02#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-03#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-02#0", "dst": "POL-ORDE-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-02#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-ORDE-03#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_CONCEPT", "tenant_id": "ORDER", "weight": 0.65}
+{"src": "POL-PAYM-01#0", "dst": "POL-PAYM-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "PAYMENT", "weight": 0.65}
+{"src": "POL-PAYM-01#0", "dst": "POL-PAYM-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "PAYMENT", "weight": 0.65}
+{"src": "POL-REFU-01#0", "dst": "POL-REFU-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "REFUND", "weight": 0.65}
+{"src": "POL-REFU-01#0", "dst": "POL-REFU-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "REFUND", "weight": 0.65}
+{"src": "POL-REFU-02#0", "dst": "POL-REFU-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "REFUND", "weight": 0.65}
+{"src": "POL-REFU-01#0", "dst": "POL-REFU-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "REFUND", "weight": 0.65}
+{"src": "POL-REFU-01#0", "dst": "POL-REFU-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "REFUND", "weight": 0.65}
+{"src": "POL-REFU-02#0", "dst": "POL-REFU-03#0", "relation": "SHARED_CONCEPT", "tenant_id": "REFUND", "weight": 0.65}
+{"src": "POL-SHIP-01#0", "dst": "POL-SHIP-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "SHIPPING", "weight": 0.65}
+{"src": "POL-SHIP-01#0", "dst": "POL-SHIP-02#0", "relation": "SHARED_CONCEPT", "tenant_id": "SHIPPING", "weight": 0.65}
+{"src": "POL-ACCO-02#0", "dst": "POL-ACCO-06#0", "relation": "SHARED_SLOT", "tenant_id": "ACCOUNT", "weight": 0.55}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-02#0", "relation": "SHARED_SLOT", "tenant_id": "ORDER", "weight": 0.55}
+{"src": "POL-ORDE-01#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_SLOT", "tenant_id": "ORDER", "weight": 0.55}
+{"src": "POL-ORDE-02#0", "dst": "POL-ORDE-04#0", "relation": "SHARED_SLOT", "tenant_id": "ORDER", "weight": 0.55}
